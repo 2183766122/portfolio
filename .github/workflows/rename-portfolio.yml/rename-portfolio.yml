@@ -1,0 +1,18 @@
+name: Rename portfolio file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html with the new portfolio
+        run: |
+          git rm index.html
+          git mv chan-pin-she-ji-zuo-pin-ji.html index.html
+          git config user.name "2183766122"
+          git config user.email "2183766122@users.noreply.github.com"
+          git commit -m "Rename chan-pin-she-ji-zuo-pin-ji.html to index.html"
+          git push
